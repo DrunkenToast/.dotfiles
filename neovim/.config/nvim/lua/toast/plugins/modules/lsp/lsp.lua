@@ -126,6 +126,7 @@ return {
                     'marksman',
                     'vue_ls',
                     'vtsls',
+                    'eslint',
                 },
                 -- handlers = {
                 --     rust_analyzer = function()
@@ -188,8 +189,19 @@ return {
                 configNamespace = 'typescript',
             }
 
+            local inlay_hints = {
+                parameterNames = { enabled = "all" },
+                parameterTypes = { enabled = true },
+                variableTypes = { enabled = false },
+                propertyDeclarationTypes = { enabled = true },
+                functionLikeReturnTypes = { enabled = true },
+                enumMemberValues = { enabled = true },
+            }
+
             local vtsls_config = {
                 settings = {
+                    typescript = { inlayHints = inlay_hints },
+                    javascript = { inlayHints = inlay_hints },
                     vtsls = {
                         tsserver = {
                             globalPlugins = {
@@ -252,6 +264,8 @@ return {
             vim.api.nvim_create_autocmd('LspAttach', {
                 desc = 'LSP actions',
                 callback = function(event)
+                    vim.lsp.inlay_hint.enable(true)
+
                     local opts = { remap = false, silent = true, buffer = event.buf }
 
                     -- vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', opts)
@@ -267,6 +281,9 @@ return {
 
                     vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, opts)
                     vim.keymap.set('n', '<leader>bf', function() vim.lsp.buf.format { async = true } end, opts)
+                    vim.keymap.set('n', '<leader>i', function()
+                        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+                    end, opts)
 
                     -- With plugins
                     vim.keymap.set('n', 'gr', '<cmd>Trouble lsp_references<cr>', { buffer = bufnr })
@@ -287,5 +304,14 @@ return {
                 exclude = {},
             })
         end
+    },
+    {
+        'felpafel/inlay-hint.nvim',
+        event = 'LspAttach',
+        config = function()
+            require('inlay-hint').setup({
+                virt_text_pos = 'eol',
+            })
+        end,
     },
 }

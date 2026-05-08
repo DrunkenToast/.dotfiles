@@ -6,3 +6,6 @@ email = "peter.leconte@hatch.be"
 --when.repositories = ["~/projects/personal/"]
 [--scope.user]
 email = "peter5leconte@gmail.com"
+
+[ui]
+default-command = "log"

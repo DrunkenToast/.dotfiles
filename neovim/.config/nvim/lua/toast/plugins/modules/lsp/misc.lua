@@ -31,6 +31,7 @@ return {
     },
     {
         "aznhe21/actions-preview.nvim",
+        commit = "2b604b2",
         keys = {
             {
                 '<leader>ca',

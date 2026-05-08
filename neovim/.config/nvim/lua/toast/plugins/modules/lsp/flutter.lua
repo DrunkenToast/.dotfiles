@@ -6,7 +6,7 @@ return {
             'nvim-lua/plenary.nvim',
             -- 'stevearc/dressing.nvim', -- optional for vim.ui.select
         },
-        config = {
+        opts = {
             -- flutter_lookup_cmd = "echo \"$(fvm api project | jq '.project.localFvmPath' -r)/flutter_sdk/\"", -- example "dirname $(which flutter)" or "asdf where flutter"
         },
     }

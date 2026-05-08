@@ -89,7 +89,7 @@ return {
                     html = { names = false, } -- Disable parsing 'names' like Blue or Gray
                 },
                 user_default_options = {
-                    tailwind = 'lsp',
+                    tailwind = true,
                     sass = { enable = false, parsers = { "css" } },
                     names = false
                 },

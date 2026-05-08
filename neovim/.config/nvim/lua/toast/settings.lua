@@ -39,13 +39,8 @@ opt.undolevels = 10000
 opt.foldenable = false
 opt.foldlevel = 999
 
--- HACK: causes freezes on <= 0.9, so only enable on >= 0.10 for now
-if vim.fn.has("nvim-0.10") == 1 then
-    opt.foldmethod = "expr"
-    opt.foldexpr = "nvim_treesitter#foldexpr()"
-else
-    opt.foldmethod = "indent"
-end
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 opt.smoothscroll = true
 

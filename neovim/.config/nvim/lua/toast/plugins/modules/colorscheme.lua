@@ -52,5 +52,8 @@ return {
     },
     {
         "savq/melange-nvim"
+    },
+    {
+        "sainnhe/everforest"
     }
 }
