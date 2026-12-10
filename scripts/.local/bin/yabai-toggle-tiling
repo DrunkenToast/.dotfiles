@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Toggle the layout of the current space between bsp (tiled) and float.
+# Use it to tile the windows quickly, then go back to floating windows.
+
+layout=$(yabai -m query --spaces --space | jq -r '.type')
+
+if [ "$layout" = "float" ]; then
+    yabai -m space --layout bsp
+    yabai -m space --balance
+else
+    yabai -m space --layout float
+fi

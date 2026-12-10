@@ -63,8 +63,14 @@ eval "$(direnv hook zsh)"
 ## [/Completion]
 
 
-eval "$(rbenv init - --no-rehash zsh)"
-
 # Created by `pipx` on 2025-08-11 09:30:02
 export PATH="$PATH:/Users/peter/.local/bin"
 
+
+# Start peep shell integration
+eval "$(peep env zsh)"
+# End peep shell integration
+
+eval "$(/Users/peter/.local/bin/mise activate zsh)"
+
+eval "$(zoxide init zsh)"

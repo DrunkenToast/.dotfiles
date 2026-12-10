@@ -1,0 +1,18 @@
+session_name: ${SESSION_NAME}
+start_directory: ${PROJECT_DIR}
+workspace_builder_options:
+    pane_readiness: never
+windows:
+    - window_name: Editor
+      layout: main-vertical
+      focus: true
+      options:
+          main-pane-width: 75%
+      panes:
+          - shell_command: nvim
+            focus: true
+          - shell_command: npm run android:local
+            enter: false
+
+    - panes:
+          - null

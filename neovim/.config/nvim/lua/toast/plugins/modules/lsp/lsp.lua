@@ -57,6 +57,10 @@ return {
                 virtual_lines = false,
             }
 
+            -- Keeps lsp servers in the same process so that killing nvim doesnt leave them hanging around
+            vim.lsp.config('*', {
+                detached = false,
+            })
 
             local lspkind = require('lspkind')
             local cmp = require('cmp')
@@ -103,7 +107,27 @@ return {
                     { name = "nvim_lua" },
                     -- { name = "nvim_lsp_signature_help" },
                     { name = "buffer" },
-                    { name = "path" },
+                    {
+                        name = "path",
+                        option = {
+                            get_cwd = function(params)
+                                local name = vim.api.nvim_buf_get_name(params.context.bufnr)
+                                if name == "" then
+                                    return vim.fn.getcwd()
+                                end
+                                local dir = vim.fn.resolve(vim.fn.fnamemodify(name, ":p:h"))
+                                for _, tmp in ipairs({ vim.env.TMPDIR, "/tmp" }) do
+                                    if tmp then
+                                        local root = vim.fn.resolve(tmp):gsub("/$", "")
+                                        if dir == root or vim.startswith(dir, root .. "/") then
+                                            return vim.fn.getcwd()
+                                        end
+                                    end
+                                end
+                                return vim.fn.fnamemodify(name, ":p:h")
+                            end,
+                        },
+                    },
                     { name = "crates" },
                 }),
 
@@ -238,7 +262,7 @@ return {
                 end,
             })
 
-            vim.lsp.enable('eslint')
+            -- vim.lsp.enable('eslint')
             -- }}}
 
 
@@ -286,7 +310,7 @@ return {
                     end, opts)
 
                     -- With plugins
-                    vim.keymap.set('n', 'gr', '<cmd>Trouble lsp_references<cr>', { buffer = bufnr })
+                    vim.keymap.set('n', 'gr', '<cmd>Trouble lsp_references<cr>', opts)
                     vim.keymap.set('n', '<leader>r', '<cmd>Lspsaga rename<cr>', opts)
                     vim.keymap.set('n', 'K', '<cmd>Lspsaga hover_doc<cr>', opts)
                 end,
@@ -304,14 +328,5 @@ return {
                 exclude = {},
             })
         end
-    },
-    {
-        'felpafel/inlay-hint.nvim',
-        event = 'LspAttach',
-        config = function()
-            require('inlay-hint').setup({
-                virt_text_pos = 'eol',
-            })
-        end,
     },
 }

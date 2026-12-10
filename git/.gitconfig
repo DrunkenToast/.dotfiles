@@ -4,6 +4,9 @@
 	email = peter.leconte@hatch.be
 [pull]
 	rebase = true
+[rerere]
+    enabled = true
+    autoupdate = true
 [include]
     path = ~/.config/git/work/.gitconfig
 [includeIf "gitdir:~/projects/personal/"]

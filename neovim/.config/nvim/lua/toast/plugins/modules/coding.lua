@@ -31,23 +31,37 @@ return {
             -- fall back to lsp format
             -- TODO: Setup ESLINT
             -- TODO: Put back to prettierd
-            local prettierConf = { "prettier", "prettierd", stop_after_first = true }
+            local function first(bufnr, ...)
+                local conform = require("conform")
+                for i = 1, select("#", ...) do
+                    local formatter = select(i, ...)
+                    if conform.get_formatter_info(formatter, bufnr).available then
+                        return formatter
+                    end
+                end
+                return select(1, ...)
+            end
+
+            local jsFmtLintConf = function(bufnr)
+                return { first(bufnr, "oxfmt", "prettier", "prettierd"), "oxlint" }
+            end
+
             require("conform").setup({
                 formatters_by_ft = {
                     lua = { "luaformatter" },
                     csharp = { "csharpier" },
                     cs = { "csharpier" },
                     -- sql = { "sql_formatter" },
-                    javascript = prettierConf,
-                    vue = prettierConf,
-                    typescript = prettierConf,
-                    typescriptreact = prettierConf,
-                    astro = prettierConf,
-                    json = prettierConf,
-                    html = prettierConf,
-                    css = prettierConf,
-                    scss = prettierConf,
-                    sass = prettierConf,
+                    javascript = jsFmtLintConf,
+                    vue = jsFmtLintConf,
+                    typescript = jsFmtLintConf,
+                    typescriptreact = jsFmtLintConf,
+                    astro = jsFmtLintConf,
+                    json = jsFmtLintConf,
+                    html = jsFmtLintConf,
+                    css = jsFmtLintConf,
+                    scss = jsFmtLintConf,
+                    sass = jsFmtLintConf,
                     gdscript = { "gdformat" },
                     nix = { "nixpkgs-fmt" },
                     -- dart = { "dart_format" },

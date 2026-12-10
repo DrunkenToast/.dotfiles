@@ -33,3 +33,6 @@ cmd + shift - h : yabai -m window --swap west
 cmd + shift - j : yabai -m window --swap south
 cmd + shift - k : yabai -m window --swap north
 cmd + shift - l : yabai -m window --swap east
+
+# Toggle tiling on the current space (bsp <-> float)
+cmd + shift - t : /Users/peter/.local/bin/yabai-toggle-tiling
