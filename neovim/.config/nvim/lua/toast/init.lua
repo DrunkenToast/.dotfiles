@@ -1,4 +1,7 @@
 require("toast.keymaps")
-require("toast.plugins")
-require("toast.settings")
+require("toast.options")
 require("toast.filetypes")
+require("toast.autocmds")
+require("toast.lazy")
+
+vim.cmd.colorscheme("gruvbox")

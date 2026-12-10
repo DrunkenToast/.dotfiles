@@ -1,15 +1,17 @@
 return {
     {
         'stevearc/oil.nvim',
-        opts = {},
-        -- TODO: see issue https://github.com/stevearc/oil.nvim/issues/355
-        tag = 'v2.8.0',
+        version = '*',
         dependencies = { "nvim-tree/nvim-web-devicons" },
         keys = {
-            { "\\", "<cmd>lua require('oil').toggle_float()<cr>", desc = "oil - File tree explorer" },
+            { "\\", function() require("oil").toggle_float(nil, { preview = {} }) end, desc = "oil - File tree explorer" },
         },
         config = function()
             require("oil").setup({
+                float = {
+                    border = "rounded",
+                    preview_split = "right",
+                },
                 keymaps = {
                     ["?"] = "actions.show_help",
                     ["<CR>"] = "actions.select",
