@@ -1,0 +1,5 @@
+yay-bin
+neovim-git
+aws-session-manager-plugin
+android-studio
+bruno-bin

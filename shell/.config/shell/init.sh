@@ -1,0 +1,5 @@
+command -v starship >/dev/null 2>&1 && eval "$(starship init "$CURRENT_SHELL")"
+command -v fzf >/dev/null 2>&1 && eval "$(fzf --"$CURRENT_SHELL")"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook "$CURRENT_SHELL")"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate "$CURRENT_SHELL")"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init "$CURRENT_SHELL")"

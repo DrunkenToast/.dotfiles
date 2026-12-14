@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+case "$(uname -s)" in
+    Darwin) exec pbcopy ;;
+esac
+
+if [ -n "$WAYLAND_DISPLAY" ] && command -v wl-copy >/dev/null 2>&1; then
+    exec wl-copy
+fi
+exec xclip -selection clipboard

@@ -1,0 +1,6 @@
+HISTFILE="$HOME/.bash_history"
+HISTSIZE=50000
+HISTFILESIZE=10000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
