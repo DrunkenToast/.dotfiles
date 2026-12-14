@@ -36,3 +36,5 @@ cmd + shift - l : yabai -m window --swap east
 
 # Toggle tiling on the current space (bsp <-> float)
 cmd + shift - t : /Users/peter/.local/bin/yabai-toggle-tiling
+
+cmd - g : /Users/peter/.local/bin/vim-input

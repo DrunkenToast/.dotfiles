@@ -1,0 +1,40 @@
+#!/usr/bin/env zsh
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+file="${TMPDIR:-/tmp}/vim-input-$$.md"
+: > "$file"
+trap 'rm -f "$file"' EXIT
+
+prev_window=$(yabai -m query --windows --window | jq -r '.id // empty')
+space=$(yabai -m query --spaces --space | jq -r '.index')
+
+wezterm --config 'window_decorations="RESIZE"' \
+    start --always-new-process -- nvim +startinsert "$file" &
+pid=$!
+
+for _ in {1..100}; do
+    win=$(yabai -m query --windows | jq -r --argjson pid $pid 'first(.[] | select(.pid == $pid) | .id)')
+    [[ -n "$win" ]] && break
+    sleep 0.02
+done
+
+if [[ -n "$win" ]]; then
+    yabai -m window $win --space $space 2>/dev/null
+    yabai -m window $win --toggle float
+    yabai -m window $win --grid 8:8:2:2:4:4
+    yabai -m window --focus $win
+fi
+
+wait $pid
+
+text=$(<"$file")
+[[ -z "$text" ]] && exit 0
+
+[[ -n "$prev_window" ]] && yabai -m window --focus $prev_window
+
+clipboard=$(pbpaste; printf x)
+printf '%s' "$text" | pbcopy
+osascript -e 'tell application "System Events" to keystroke "v" using command down'
+sleep 0.5
+printf '%s' "${clipboard%x}" | pbcopy
